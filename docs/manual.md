@@ -17,7 +17,7 @@ Se crean dos grupos en la misma VPC.
 - `sg-ftp`: 21/tcp y 49152-65534/tcp desde cualquier origen; 22/tcp solo desde mi IP.
 - `sg-db`: 3306/tcp **solo desde `sg-ftp`**; 22/tcp solo desde mi IP.
 
-![Security Groups](img/01-security-groups.png)
+![Security Groups](img/Captura%20de%20pantalla%202026-12-01%20115631.png)
 
 Para conectar con EC2 Instance Connect desde el navegador hay que permitir SSH desde el rango del servicio (`18.206.107.24/29` en `us-east-1`).
 
@@ -25,8 +25,8 @@ Para conectar con EC2 Instance Connect desde el navegador hay que permitir SSH d
 
 Se lanzan dos instancias Ubuntu 24.04, `ftp-srv` (con `sg-ftp`) y `db-srv` (con `sg-db`), en la misma subred. A `ftp-srv` se le asocia una IP elástica, necesaria para el modo pasivo.
 
-![Instancias](img/02-instancias.png)
-![IP elástica](img/03-ip-elastica.png)
+![Instancias](img/Captura%20de%20pantalla%202026-12-01%20115706.png)
+![IP elástica](img/Captura%20de%20pantalla%202026-12-01%20115740.png)
 
 ## 3. MariaDB en `db-srv`
 
@@ -36,7 +36,7 @@ sudo apt install -y mariadb-server
 sudo mysql_secure_installation
 ```
 
-![mysql_secure_installation](img/04-mariadb-segura.png)
+![mysql_secure_installation](img/Captura%20de%20pantalla%202026-12-01%20115816.png)
 
 Se hace que escuche en la IP privada, editando `/etc/mysql/mariadb.conf.d/50-server.cnf`:
 
@@ -53,8 +53,8 @@ ss -tlnp | grep 3306
 
 Se ejecuta `db/init.sql`: crea `ftpdb`, la tabla `ftpusers` y el usuario `proftpd`, que solo puede conectar desde `172.31.22.147` y solo tiene `SELECT` y `UPDATE` sobre esa tabla.
 
-![Base de datos y tabla](img/05-bd-tabla.png)
-![Usuario de BD](img/06-usuario-bd.png)
+![Base de datos y tabla](img/Captura%20de%20pantalla%202026-12-01%20115902.png)
+![Usuario de BD](img/Captura%20de%20pantalla%202026-12-01%20115913.png)
 
 ### Prueba de conexión desde `ftp-srv`
 
@@ -63,7 +63,7 @@ sudo apt install -y mariadb-client
 mysql -h 172.31.29.68 -u proftpd -p ftpdb -e 'SHOW TABLES;'
 ```
 
-![Conexión a la BD](img/07-conexion-bd.png)
+![Conexión a la BD](img/Captura%20de%20pantalla%202026-12-01%20115952.png)
 
 ## 5. ProFTPD en `ftp-srv`
 
@@ -109,7 +109,7 @@ sudo systemctl restart proftpd
 openssl s_client -connect 127.0.0.1:21 -starttls ftp </dev/null
 ```
 
-![Comprobación TLS](img/08-tls.png)
+![Comprobación TLS](img/Captura%20de%20pantalla%202026-12-01%20120121.png)
 
 ## 7. Alta de usuarios
 
@@ -132,14 +132,13 @@ VALUES ('usuario1', '<hash>', '/srv/ftp/usuario1');
 Cliente FileZilla, host `107.20.68.190`, puerto 21, cifrado *Requerir FTP explícito sobre TLS*.
 
 **Acceso anónimo.** Entra en `/publico` y no puede subir ficheros.
-![Anónimo](img/09-anonimo.png)
+![Anónimo](img/Captura%20de%20pantalla%202026-12-01%20120335.png)
 
 **Usuario virtual.** Entra, lista y transfiere (prueba del modo pasivo).
-![Usuario](img/10-usuario.png)
-
+![Usuario](img/Captura%20de%20pantalla%202026-12-01%20120540.png)
 **Jaula.** No puede salir de su carpeta.
 ![Jaula](img/11-jaula.png)
-
+![Jaula](img/Captura%20de%20pantalla%202026-12-01%20120647.png)
 **Clave incorrecta.** Responde `530 Login incorrect`.
 ![Clave incorrecta](img/12-clave-incorrecta.png)
 
