@@ -137,10 +137,10 @@ Cliente FileZilla, host `107.20.68.190`, puerto 21, cifrado *Requerir FTP explí
 **Usuario virtual.** Entra, lista y transfiere (prueba del modo pasivo).
 ![Usuario](img/Captura%20de%20pantalla%202026-12-01%20120540.png)
 **Jaula.** No puede salir de su carpeta.
-![Jaula](img/11-jaula.png)
+
 ![Jaula](img/Captura%20de%20pantalla%202026-12-01%20120647.png)
 **Clave incorrecta.** Responde `530 Login incorrect`.
-![Clave incorrecta](img/12-clave-incorrecta.png)
+
 
 **Contador de accesos.** Desde `db-srv`:
 
@@ -148,7 +148,7 @@ Cliente FileZilla, host `107.20.68.190`, puerto 21, cifrado *Requerir FTP explí
 SELECT userid, login_count, last_login FROM ftpusers;
 ```
 
-![Contador](img/13-contador.png)
+
 
 ## 9. Problemas encontrados y soluciones
 
